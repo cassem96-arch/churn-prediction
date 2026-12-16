@@ -1,0 +1,9 @@
+Telco-Customer-Churn.csv is an unmodified copy of the file shipped in
+IBM/telco-customer-churn-on-icp4d:
+
+https://github.com/IBM/telco-customer-churn-on-icp4d
+https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv
+
+That repository is licensed under the Apache License, Version 2.0.
+A copy of the license is in data/APACHE-2.0.txt. The CSV itself was not
+changed. The analysis code in this project is separate from that license.

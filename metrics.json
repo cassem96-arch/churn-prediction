@@ -1,10 +1,1076 @@
 {
-  "logistic_regression": {
-    "accuracy": 0.855,
-    "roc_auc": 0.8047
+  "author": "Elliot Cassem",
+  "dataset": {
+    "name": "IBM Telco Customer Churn",
+    "description": "Public sample of 7,043 customers from a fictional telecommunications company, published by IBM.",
+    "source_repository": "https://github.com/IBM/telco-customer-churn-on-icp4d",
+    "source_url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+    "license": "Apache-2.0",
+    "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+    "rows_in_file": 7043,
+    "columns_in_file": 21,
+    "duplicate_customer_ids": 0,
+    "positive_class": "Churn = Yes, the customer left within the last month",
+    "churned": 1869,
+    "stayed": 5174,
+    "churn_rate": 0.2654,
+    "cleaning": {
+      "blank_total_charges": 11,
+      "blank_total_charges_tenure_zero": 11,
+      "blank_total_charges_churn_yes": 0,
+      "blank_total_charges_treatment": "TotalCharges is stored as text. 11 new accounts have a blank bill and tenure 0. Those blanks are filled with 0 because no charge has been billed yet. Rows are kept."
+    }
   },
-  "random_forest": {
-    "accuracy": 0.857,
-    "roc_auc": 0.7106
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "stratified": true,
+    "n_train": 5634,
+    "n_test": 1409,
+    "train_churned": 1495,
+    "test_churned": 374,
+    "train_churn_rate": 0.2654,
+    "test_churn_rate": 0.2654
+  },
+  "protocol": {
+    "cv_folds": 5,
+    "cv_shuffle": true,
+    "cv_random_state": 42,
+    "selection_metric": "Highest mean ROC-AUC on stratified 5-fold cross-validation of the training set. Ties break toward the lower fold-score standard deviation.",
+    "threshold_rule": "On out-of-fold training probabilities for the chosen settings, maximize F1 over thresholds 0.05 through 0.95 in steps of 0.01. Ties break toward higher recall, then toward the lower threshold.",
+    "class_weight": "balanced for logistic regression and gradient boosting; balanced_subsample for random forest",
+    "features": [
+      "tenure",
+      "MonthlyCharges",
+      "TotalCharges",
+      "SeniorCitizen",
+      "gender",
+      "Partner",
+      "Dependents",
+      "PhoneService",
+      "MultipleLines",
+      "InternetService",
+      "OnlineSecurity",
+      "OnlineBackup",
+      "DeviceProtection",
+      "TechSupport",
+      "StreamingTV",
+      "StreamingMovies",
+      "Contract",
+      "PaperlessBilling",
+      "PaymentMethod"
+    ],
+    "excluded_columns": [
+      "customerID",
+      "Churn"
+    ],
+    "permutation_importance": {
+      "scoring": "roc_auc",
+      "n_repeats": 20,
+      "random_state": 42,
+      "evaluated_on": "held-out test set, after the model was selected"
+    }
+  },
+  "descriptive": {
+    "by_contract": [
+      {
+        "level": "Month-to-month",
+        "n": 3875,
+        "churned": 1655,
+        "churn_rate": 0.4271
+      },
+      {
+        "level": "One year",
+        "n": 1473,
+        "churned": 166,
+        "churn_rate": 0.1127
+      },
+      {
+        "level": "Two year",
+        "n": 1695,
+        "churned": 48,
+        "churn_rate": 0.0283
+      }
+    ],
+    "by_tenure_band": [
+      {
+        "level": "0-12 months",
+        "n": 2186,
+        "churned": 1037,
+        "churn_rate": 0.4744
+      },
+      {
+        "level": "13-24 months",
+        "n": 1024,
+        "churned": 294,
+        "churn_rate": 0.2871
+      },
+      {
+        "level": "25-48 months",
+        "n": 1594,
+        "churned": 325,
+        "churn_rate": 0.2039
+      },
+      {
+        "level": "49-72 months",
+        "n": 2239,
+        "churned": 213,
+        "churn_rate": 0.0951
+      }
+    ],
+    "by_internet_service": [
+      {
+        "level": "Fiber optic",
+        "n": 3096,
+        "churned": 1297,
+        "churn_rate": 0.4189
+      },
+      {
+        "level": "DSL",
+        "n": 2421,
+        "churned": 459,
+        "churn_rate": 0.1896
+      },
+      {
+        "level": "No",
+        "n": 1526,
+        "churned": 113,
+        "churn_rate": 0.074
+      }
+    ],
+    "by_tech_support": [
+      {
+        "level": "No",
+        "n": 3473,
+        "churned": 1446,
+        "churn_rate": 0.4164
+      },
+      {
+        "level": "Yes",
+        "n": 2044,
+        "churned": 310,
+        "churn_rate": 0.1517
+      },
+      {
+        "level": "No internet service",
+        "n": 1526,
+        "churned": 113,
+        "churn_rate": 0.074
+      }
+    ],
+    "by_payment_method": [
+      {
+        "level": "Electronic check",
+        "n": 2365,
+        "churned": 1071,
+        "churn_rate": 0.4529
+      },
+      {
+        "level": "Mailed check",
+        "n": 1612,
+        "churned": 308,
+        "churn_rate": 0.1911
+      },
+      {
+        "level": "Bank transfer (automatic)",
+        "n": 1544,
+        "churned": 258,
+        "churn_rate": 0.1671
+      },
+      {
+        "level": "Credit card (automatic)",
+        "n": 1522,
+        "churned": 232,
+        "churn_rate": 0.1524
+      }
+    ],
+    "by_paperless_billing": [
+      {
+        "level": "Yes",
+        "n": 4171,
+        "churned": 1400,
+        "churn_rate": 0.3357
+      },
+      {
+        "level": "No",
+        "n": 2872,
+        "churned": 469,
+        "churn_rate": 0.1633
+      }
+    ],
+    "by_senior": [
+      {
+        "level": "Senior",
+        "n": 1142,
+        "churned": 476,
+        "churn_rate": 0.4168
+      },
+      {
+        "level": "Not senior",
+        "n": 5901,
+        "churned": 1393,
+        "churn_rate": 0.2361
+      }
+    ],
+    "by_gender": [
+      {
+        "level": "Female",
+        "n": 3488,
+        "churned": 939,
+        "churn_rate": 0.2692
+      },
+      {
+        "level": "Male",
+        "n": 3555,
+        "churned": 930,
+        "churn_rate": 0.2616
+      }
+    ],
+    "by_partner": [
+      {
+        "level": "No",
+        "n": 3641,
+        "churned": 1200,
+        "churn_rate": 0.3296
+      },
+      {
+        "level": "Yes",
+        "n": 3402,
+        "churned": 669,
+        "churn_rate": 0.1966
+      }
+    ],
+    "by_dependents": [
+      {
+        "level": "No",
+        "n": 4933,
+        "churned": 1543,
+        "churn_rate": 0.3128
+      },
+      {
+        "level": "Yes",
+        "n": 2110,
+        "churned": 326,
+        "churn_rate": 0.1545
+      }
+    ],
+    "internet_by_tech_support": [
+      {
+        "internet_service": "Fiber optic",
+        "tech_support": "No",
+        "n": 2230,
+        "churned": 1101,
+        "churn_rate": 0.4937
+      },
+      {
+        "internet_service": "Fiber optic",
+        "tech_support": "Yes",
+        "n": 866,
+        "churned": 196,
+        "churn_rate": 0.2263
+      },
+      {
+        "internet_service": "DSL",
+        "tech_support": "No",
+        "n": 1243,
+        "churned": 345,
+        "churn_rate": 0.2776
+      },
+      {
+        "internet_service": "DSL",
+        "tech_support": "Yes",
+        "n": 1178,
+        "churned": 114,
+        "churn_rate": 0.0968
+      },
+      {
+        "internet_service": "No",
+        "tech_support": "No internet service",
+        "n": 1526,
+        "churned": 113,
+        "churn_rate": 0.074
+      }
+    ],
+    "month_to_month_fiber_without_tech_support": {
+      "definition": "Contract = Month-to-month, InternetService = Fiber optic, TechSupport = No",
+      "n": 1796,
+      "churned": 1033,
+      "churn_rate": 0.5752
+    },
+    "tenure_and_charges_by_churn": {
+      "stayed": {
+        "n": 5174,
+        "tenure_mean": 37.57,
+        "tenure_median": 38.0,
+        "monthly_charges_mean": 61.27,
+        "monthly_charges_median": 64.43
+      },
+      "churned": {
+        "n": 1869,
+        "tenure_mean": 17.98,
+        "tenure_median": 10.0,
+        "monthly_charges_mean": 74.44,
+        "monthly_charges_median": 79.65
+      }
+    }
+  },
+  "baseline": {
+    "threshold": 0.5,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5,
+    "accuracy": 0.7346,
+    "confusion_matrix": {
+      "labels": [
+        "stayed",
+        "churned"
+      ],
+      "order": "[[tn, fp], [fn, tp]]",
+      "matrix": [
+        [
+          1035,
+          0
+        ],
+        [
+          374,
+          0
+        ]
+      ],
+      "tn": 1035,
+      "fp": 0,
+      "fn": 374,
+      "tp": 0
+    },
+    "rule": "Predict stayed for every customer."
+  },
+  "models": {
+    "logistic_regression": {
+      "label": "Logistic regression",
+      "chosen_params": {
+        "C": 3.0
+      },
+      "grid": [
+        {
+          "params": {
+            "C": 0.1
+          },
+          "cv_roc_auc_mean": 0.8455,
+          "cv_roc_auc_std": 0.0134,
+          "cv_roc_auc_folds": [
+            0.8464,
+            0.8258,
+            0.8417,
+            0.862,
+            0.8517
+          ]
+        },
+        {
+          "params": {
+            "C": 1.0
+          },
+          "cv_roc_auc_mean": 0.846,
+          "cv_roc_auc_std": 0.0139,
+          "cv_roc_auc_folds": [
+            0.8471,
+            0.8254,
+            0.8415,
+            0.8627,
+            0.853
+          ]
+        },
+        {
+          "params": {
+            "C": 3.0
+          },
+          "cv_roc_auc_mean": 0.8461,
+          "cv_roc_auc_std": 0.014,
+          "cv_roc_auc_folds": [
+            0.8475,
+            0.8256,
+            0.8413,
+            0.8631,
+            0.8531
+          ]
+        }
+      ],
+      "cv_roc_auc_mean": 0.8461,
+      "cv_roc_auc_std": 0.014,
+      "cv_roc_auc_folds": [
+        0.8475,
+        0.8256,
+        0.8413,
+        0.8631,
+        0.8531
+      ],
+      "threshold": 0.6,
+      "oof_f1": 0.6368,
+      "train_roc_auc": 0.8494,
+      "n_iter": 35,
+      "test": {
+        "threshold": 0.6,
+        "precision": 0.5408,
+        "recall": 0.7086,
+        "f1": 0.6134,
+        "roc_auc": 0.8413,
+        "accuracy": 0.763,
+        "confusion_matrix": {
+          "labels": [
+            "stayed",
+            "churned"
+          ],
+          "order": "[[tn, fp], [fn, tp]]",
+          "matrix": [
+            [
+              810,
+              225
+            ],
+            [
+              109,
+              265
+            ]
+          ],
+          "tn": 810,
+          "fp": 225,
+          "fn": 109,
+          "tp": 265
+        }
+      },
+      "test_at_threshold_0_5": {
+        "threshold": 0.5,
+        "precision": 0.506,
+        "recall": 0.7834,
+        "f1": 0.6149,
+        "roc_auc": 0.8413,
+        "accuracy": 0.7395,
+        "confusion_matrix": {
+          "labels": [
+            "stayed",
+            "churned"
+          ],
+          "order": "[[tn, fp], [fn, tp]]",
+          "matrix": [
+            [
+              749,
+              286
+            ],
+            [
+              81,
+              293
+            ]
+          ],
+          "tn": 749,
+          "fp": 286,
+          "fn": 81,
+          "tp": 293
+        }
+      }
+    },
+    "random_forest": {
+      "label": "Random forest",
+      "chosen_params": {
+        "max_depth": 8
+      },
+      "grid": [
+        {
+          "params": {
+            "max_depth": 8
+          },
+          "cv_roc_auc_mean": 0.8476,
+          "cv_roc_auc_std": 0.0106,
+          "cv_roc_auc_folds": [
+            0.8432,
+            0.8343,
+            0.8434,
+            0.8583,
+            0.8585
+          ]
+        },
+        {
+          "params": {
+            "max_depth": 16
+          },
+          "cv_roc_auc_mean": 0.8448,
+          "cv_roc_auc_std": 0.0093,
+          "cv_roc_auc_folds": [
+            0.8397,
+            0.8335,
+            0.843,
+            0.8499,
+            0.8577
+          ]
+        },
+        {
+          "params": {
+            "max_depth": null
+          },
+          "cv_roc_auc_mean": 0.8446,
+          "cv_roc_auc_std": 0.0093,
+          "cv_roc_auc_folds": [
+            0.8389,
+            0.8335,
+            0.8436,
+            0.8495,
+            0.8576
+          ]
+        }
+      ],
+      "cv_roc_auc_mean": 0.8476,
+      "cv_roc_auc_std": 0.0106,
+      "cv_roc_auc_folds": [
+        0.8432,
+        0.8343,
+        0.8434,
+        0.8583,
+        0.8585
+      ],
+      "threshold": 0.51,
+      "oof_f1": 0.6358,
+      "train_roc_auc": 0.8941,
+      "n_iter": null,
+      "test": {
+        "threshold": 0.51,
+        "precision": 0.5317,
+        "recall": 0.762,
+        "f1": 0.6264,
+        "roc_auc": 0.843,
+        "accuracy": 0.7587,
+        "confusion_matrix": {
+          "labels": [
+            "stayed",
+            "churned"
+          ],
+          "order": "[[tn, fp], [fn, tp]]",
+          "matrix": [
+            [
+              784,
+              251
+            ],
+            [
+              89,
+              285
+            ]
+          ],
+          "tn": 784,
+          "fp": 251,
+          "fn": 89,
+          "tp": 285
+        }
+      },
+      "test_at_threshold_0_5": {
+        "threshold": 0.5,
+        "precision": 0.5308,
+        "recall": 0.7834,
+        "f1": 0.6328,
+        "roc_auc": 0.843,
+        "accuracy": 0.7587,
+        "confusion_matrix": {
+          "labels": [
+            "stayed",
+            "churned"
+          ],
+          "order": "[[tn, fp], [fn, tp]]",
+          "matrix": [
+            [
+              776,
+              259
+            ],
+            [
+              81,
+              293
+            ]
+          ],
+          "tn": 776,
+          "fp": 259,
+          "fn": 81,
+          "tp": 293
+        }
+      }
+    },
+    "gradient_boosting": {
+      "label": "Gradient boosting",
+      "chosen_params": {
+        "max_depth": 3,
+        "learning_rate": 0.05
+      },
+      "grid": [
+        {
+          "params": {
+            "max_depth": 3,
+            "learning_rate": 0.05
+          },
+          "cv_roc_auc_mean": 0.848,
+          "cv_roc_auc_std": 0.0124,
+          "cv_roc_auc_folds": [
+            0.8434,
+            0.8317,
+            0.8442,
+            0.8633,
+            0.8573
+          ]
+        },
+        {
+          "params": {
+            "max_depth": 3,
+            "learning_rate": 0.1
+          },
+          "cv_roc_auc_mean": 0.8434,
+          "cv_roc_auc_std": 0.013,
+          "cv_roc_auc_folds": [
+            0.8418,
+            0.8276,
+            0.8358,
+            0.8609,
+            0.8512
+          ]
+        },
+        {
+          "params": {
+            "max_depth": 5,
+            "learning_rate": 0.05
+          },
+          "cv_roc_auc_mean": 0.8442,
+          "cv_roc_auc_std": 0.01,
+          "cv_roc_auc_folds": [
+            0.8432,
+            0.8314,
+            0.8387,
+            0.8567,
+            0.8512
+          ]
+        },
+        {
+          "params": {
+            "max_depth": 5,
+            "learning_rate": 0.1
+          },
+          "cv_roc_auc_mean": 0.8376,
+          "cv_roc_auc_std": 0.0087,
+          "cv_roc_auc_folds": [
+            0.8359,
+            0.8254,
+            0.8358,
+            0.8492,
+            0.8416
+          ]
+        }
+      ],
+      "cv_roc_auc_mean": 0.848,
+      "cv_roc_auc_std": 0.0124,
+      "cv_roc_auc_folds": [
+        0.8434,
+        0.8317,
+        0.8442,
+        0.8633,
+        0.8573
+      ],
+      "threshold": 0.55,
+      "oof_f1": 0.6406,
+      "train_roc_auc": 0.875,
+      "n_iter": null,
+      "test": {
+        "threshold": 0.55,
+        "precision": 0.5357,
+        "recall": 0.762,
+        "f1": 0.6291,
+        "roc_auc": 0.8427,
+        "accuracy": 0.7615,
+        "confusion_matrix": {
+          "labels": [
+            "stayed",
+            "churned"
+          ],
+          "order": "[[tn, fp], [fn, tp]]",
+          "matrix": [
+            [
+              788,
+              247
+            ],
+            [
+              89,
+              285
+            ]
+          ],
+          "tn": 788,
+          "fp": 247,
+          "fn": 89,
+          "tp": 285
+        }
+      },
+      "test_at_threshold_0_5": {
+        "threshold": 0.5,
+        "precision": 0.5156,
+        "recall": 0.7941,
+        "f1": 0.6253,
+        "roc_auc": 0.8427,
+        "accuracy": 0.7473,
+        "confusion_matrix": {
+          "labels": [
+            "stayed",
+            "churned"
+          ],
+          "order": "[[tn, fp], [fn, tp]]",
+          "matrix": [
+            [
+              756,
+              279
+            ],
+            [
+              77,
+              297
+            ]
+          ],
+          "tn": 756,
+          "fp": 279,
+          "fn": 77,
+          "tp": 297
+        }
+      }
+    }
+  },
+  "selected_model": "gradient_boosting",
+  "permutation_importance": [
+    {
+      "feature": "Contract",
+      "mean_roc_auc_drop": 0.0843,
+      "std": 0.0065
+    },
+    {
+      "feature": "tenure",
+      "mean_roc_auc_drop": 0.0712,
+      "std": 0.005
+    },
+    {
+      "feature": "InternetService",
+      "mean_roc_auc_drop": 0.0092,
+      "std": 0.0031
+    },
+    {
+      "feature": "OnlineSecurity",
+      "mean_roc_auc_drop": 0.0055,
+      "std": 0.0014
+    },
+    {
+      "feature": "PaymentMethod",
+      "mean_roc_auc_drop": 0.0041,
+      "std": 0.0013
+    },
+    {
+      "feature": "TechSupport",
+      "mean_roc_auc_drop": 0.004,
+      "std": 0.0019
+    },
+    {
+      "feature": "MonthlyCharges",
+      "mean_roc_auc_drop": 0.0038,
+      "std": 0.0024
+    },
+    {
+      "feature": "TotalCharges",
+      "mean_roc_auc_drop": 0.0038,
+      "std": 0.0016
+    },
+    {
+      "feature": "PaperlessBilling",
+      "mean_roc_auc_drop": 0.0022,
+      "std": 0.0012
+    },
+    {
+      "feature": "StreamingMovies",
+      "mean_roc_auc_drop": 0.0018,
+      "std": 0.0006
+    },
+    {
+      "feature": "MultipleLines",
+      "mean_roc_auc_drop": 0.0012,
+      "std": 0.0012
+    },
+    {
+      "feature": "SeniorCitizen",
+      "mean_roc_auc_drop": 0.0011,
+      "std": 0.0006
+    },
+    {
+      "feature": "StreamingTV",
+      "mean_roc_auc_drop": 0.0006,
+      "std": 0.0013
+    },
+    {
+      "feature": "Dependents",
+      "mean_roc_auc_drop": 0.0002,
+      "std": 0.0004
+    },
+    {
+      "feature": "gender",
+      "mean_roc_auc_drop": 0.0002,
+      "std": 0.0003
+    },
+    {
+      "feature": "DeviceProtection",
+      "mean_roc_auc_drop": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "Partner",
+      "mean_roc_auc_drop": 0.0,
+      "std": 0.0001
+    },
+    {
+      "feature": "PhoneService",
+      "mean_roc_auc_drop": -0.0001,
+      "std": 0.0001
+    },
+    {
+      "feature": "OnlineBackup",
+      "mean_roc_auc_drop": -0.0002,
+      "std": 0.001
+    }
+  ],
+  "logistic_regression_coefficients": {
+    "C": 3.0,
+    "class_weight": "balanced",
+    "reference_categories": {
+      "gender": "Female",
+      "Partner": "No",
+      "Dependents": "No",
+      "PhoneService": "No",
+      "MultipleLines": "No",
+      "InternetService": "DSL",
+      "OnlineSecurity": "No",
+      "OnlineBackup": "No",
+      "DeviceProtection": "No",
+      "TechSupport": "No",
+      "StreamingTV": "No",
+      "StreamingMovies": "No",
+      "Contract": "Month-to-month",
+      "PaperlessBilling": "No",
+      "PaymentMethod": "Bank transfer (automatic)"
+    },
+    "numeric_scaling": {
+      "tenure": {
+        "training_mean": 32.4851,
+        "training_standard_deviation": 24.5666
+      },
+      "MonthlyCharges": {
+        "training_mean": 64.93,
+        "training_standard_deviation": 30.1354
+      },
+      "TotalCharges": {
+        "training_mean": 2299.3347,
+        "training_standard_deviation": 2279.002
+      }
+    },
+    "coefficients": [
+      {
+        "feature": "InternetService = Fiber optic",
+        "source_column": "InternetService",
+        "coefficient": 1.806,
+        "odds_ratio": 6.0863,
+        "unit": "versus InternetService = DSL"
+      },
+      {
+        "feature": "Contract = Two year",
+        "source_column": "Contract",
+        "coefficient": -1.4305,
+        "odds_ratio": 0.2392,
+        "unit": "versus Contract = Month-to-month"
+      },
+      {
+        "feature": "MonthlyCharges",
+        "source_column": "MonthlyCharges",
+        "coefficient": -1.257,
+        "odds_ratio": 0.2845,
+        "unit": "per +1 training-set standard deviation (30.1354 MonthlyCharges units)"
+      },
+      {
+        "feature": "tenure",
+        "source_column": "tenure",
+        "coefficient": -1.1758,
+        "odds_ratio": 0.3086,
+        "unit": "per +1 training-set standard deviation (24.5666 tenure units)"
+      },
+      {
+        "feature": "Contract = One year",
+        "source_column": "Contract",
+        "coefficient": -0.7242,
+        "odds_ratio": 0.4847,
+        "unit": "versus Contract = Month-to-month"
+      },
+      {
+        "feature": "MultipleLines = No phone service",
+        "source_column": "MultipleLines",
+        "coefficient": -0.6719,
+        "odds_ratio": 0.5107,
+        "unit": "versus MultipleLines = No"
+      },
+      {
+        "feature": "StreamingMovies = Yes",
+        "source_column": "StreamingMovies",
+        "coefficient": 0.6558,
+        "odds_ratio": 1.9268,
+        "unit": "versus StreamingMovies = No"
+      },
+      {
+        "feature": "StreamingTV = Yes",
+        "source_column": "StreamingTV",
+        "coefficient": 0.6304,
+        "odds_ratio": 1.8784,
+        "unit": "versus StreamingTV = No"
+      },
+      {
+        "feature": "TotalCharges",
+        "source_column": "TotalCharges",
+        "coefficient": 0.5095,
+        "odds_ratio": 1.6645,
+        "unit": "per +1 training-set standard deviation (2279.0020 TotalCharges units)"
+      },
+      {
+        "feature": "MultipleLines = Yes",
+        "source_column": "MultipleLines",
+        "coefficient": 0.4438,
+        "odds_ratio": 1.5587,
+        "unit": "versus MultipleLines = No"
+      },
+      {
+        "feature": "PaymentMethod = Electronic check",
+        "source_column": "PaymentMethod",
+        "coefficient": 0.4003,
+        "odds_ratio": 1.4923,
+        "unit": "versus PaymentMethod = Bank transfer (automatic)"
+      },
+      {
+        "feature": "PhoneService = Yes",
+        "source_column": "PhoneService",
+        "coefficient": -0.3695,
+        "odds_ratio": 0.6911,
+        "unit": "versus PhoneService = No"
+      },
+      {
+        "feature": "PaperlessBilling = Yes",
+        "source_column": "PaperlessBilling",
+        "coefficient": 0.3345,
+        "odds_ratio": 1.3972,
+        "unit": "versus PaperlessBilling = No"
+      },
+      {
+        "feature": "DeviceProtection = No internet service",
+        "source_column": "DeviceProtection",
+        "coefficient": -0.2669,
+        "odds_ratio": 0.7658,
+        "unit": "versus DeviceProtection = No"
+      },
+      {
+        "feature": "InternetService = No",
+        "source_column": "InternetService",
+        "coefficient": -0.2669,
+        "odds_ratio": 0.7658,
+        "unit": "versus InternetService = DSL"
+      },
+      {
+        "feature": "OnlineBackup = No internet service",
+        "source_column": "OnlineBackup",
+        "coefficient": -0.2669,
+        "odds_ratio": 0.7658,
+        "unit": "versus OnlineBackup = No"
+      },
+      {
+        "feature": "OnlineSecurity = No internet service",
+        "source_column": "OnlineSecurity",
+        "coefficient": -0.2669,
+        "odds_ratio": 0.7658,
+        "unit": "versus OnlineSecurity = No"
+      },
+      {
+        "feature": "StreamingMovies = No internet service",
+        "source_column": "StreamingMovies",
+        "coefficient": -0.2669,
+        "odds_ratio": 0.7658,
+        "unit": "versus StreamingMovies = No"
+      },
+      {
+        "feature": "StreamingTV = No internet service",
+        "source_column": "StreamingTV",
+        "coefficient": -0.2669,
+        "odds_ratio": 0.7658,
+        "unit": "versus StreamingTV = No"
+      },
+      {
+        "feature": "TechSupport = No internet service",
+        "source_column": "TechSupport",
+        "coefficient": -0.2669,
+        "odds_ratio": 0.7658,
+        "unit": "versus TechSupport = No"
+      },
+      {
+        "feature": "Dependents = Yes",
+        "source_column": "Dependents",
+        "coefficient": -0.2299,
+        "odds_ratio": 0.7946,
+        "unit": "versus Dependents = No"
+      },
+      {
+        "feature": "OnlineSecurity = Yes",
+        "source_column": "OnlineSecurity",
+        "coefficient": -0.218,
+        "odds_ratio": 0.8041,
+        "unit": "versus OnlineSecurity = No"
+      },
+      {
+        "feature": "DeviceProtection = Yes",
+        "source_column": "DeviceProtection",
+        "coefficient": 0.1572,
+        "odds_ratio": 1.1703,
+        "unit": "versus DeviceProtection = No"
+      },
+      {
+        "feature": "SeniorCitizen = 1",
+        "source_column": "SeniorCitizen",
+        "coefficient": 0.1542,
+        "odds_ratio": 1.1667,
+        "unit": "versus SeniorCitizen = 0"
+      },
+      {
+        "feature": "TechSupport = Yes",
+        "source_column": "TechSupport",
+        "coefficient": -0.1504,
+        "odds_ratio": 0.8604,
+        "unit": "versus TechSupport = No"
+      },
+      {
+        "feature": "PaymentMethod = Mailed check",
+        "source_column": "PaymentMethod",
+        "coefficient": 0.0494,
+        "odds_ratio": 1.0506,
+        "unit": "versus PaymentMethod = Bank transfer (automatic)"
+      },
+      {
+        "feature": "OnlineBackup = Yes",
+        "source_column": "OnlineBackup",
+        "coefficient": 0.0433,
+        "odds_ratio": 1.0443,
+        "unit": "versus OnlineBackup = No"
+      },
+      {
+        "feature": "gender = Male",
+        "source_column": "gender",
+        "coefficient": 0.0329,
+        "odds_ratio": 1.0334,
+        "unit": "versus gender = Female"
+      },
+      {
+        "feature": "Partner = Yes",
+        "source_column": "Partner",
+        "coefficient": 0.0195,
+        "odds_ratio": 1.0196,
+        "unit": "versus Partner = No"
+      },
+      {
+        "feature": "PaymentMethod = Credit card (automatic)",
+        "source_column": "PaymentMethod",
+        "coefficient": -0.0011,
+        "odds_ratio": 0.9989,
+        "unit": "versus PaymentMethod = Bank transfer (automatic)"
+      }
+    ]
   }
 }
