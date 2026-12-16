@@ -1,0 +1,10 @@
+{
+  "logistic_regression": {
+    "accuracy": 0.855,
+    "roc_auc": 0.8047
+  },
+  "random_forest": {
+    "accuracy": 0.857,
+    "roc_auc": 0.7106
+  }
+}
